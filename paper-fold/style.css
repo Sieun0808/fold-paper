@@ -1,0 +1,94 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#stage{
+    perspective:2500px;
+}
+
+#paper{
+    position:relative;
+
+    width:min(70vw,700px);
+    aspect-ratio:210/297;
+
+    transform-style:preserve-3d;
+}
+
+.quad{
+    position:absolute;
+
+    width:50%;
+    height:50%;
+
+    background-image:url("assets/cover.png");
+    background-size:200% 200%;
+
+    transition:
+    transform 1s cubic-bezier(.4,0,.2,1),
+    opacity .8s;
+}
+
+.q1{
+    left:0;
+    top:0;
+    background-position:left top;
+}
+
+.q2{
+    left:50%;
+    top:0;
+    background-position:right top;
+}
+
+.q3{
+    left:0;
+    top:50%;
+    background-position:left bottom;
+}
+
+.q4{
+    left:50%;
+    top:50%;
+    background-position:right bottom;
+}
+
+.corner{
+    position:absolute;
+    width:50px;
+    height:50px;
+    z-index:1000;
+}
+
+.tl{
+    top:-25px;
+    left:-25px;
+}
+
+.tr{
+    top:-25px;
+    right:-25px;
+}
+
+.bl{
+    bottom:-25px;
+    left:-25px;
+}
+
+.br{
+    bottom:-25px;
+    right:-25px;
+}
